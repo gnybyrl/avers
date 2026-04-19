@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin</title>
+    <!-- <link rel="stylesheet" href="src/output.css" /> -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+     <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header>
+      <div
+        class="bg-gray-700 flex items-center justify-between px-3 sm:px-6 py-2 relative"
+      >
+        <!-- LEFT (menu button) -->
+        <button
+          onclick="toggleSidebar()"
+          class="text-white text-xl p-2 rounded-md hover:bg-gray-600 active:scale-95 transition-all duration-200"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- SIDEBAR -->
+        <div
+          id="sidebar"
+          class="fixed top-0 left-0 h-full w-64 bg-gray-800 text-white transform -translate-x-full transition-transform duration-300 z-50"
+        >
+          <!-- HEADER -->
+          <div
+            class="flex items-center justify-between p-4 border-b border-gray-600"
+          >
+            <a href="Dashboard.htm" class="text-lg font-semibold">Admin Panel</a>
+            <button
+              onclick="toggleSidebar()"
+              class="text-gray-300 hover:text-white"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- MENU -->
+          <ul class="flex flex-col p-4 gap-3">
+            <li class="hover:bg-gray-700 p-3 rounded cursor-pointer transition">
+              <a href="Dashboard.htm">Dashboard</a>
+            </li>
+            <li class="hover:bg-gray-700 p-3 rounded cursor-pointer transition">
+              <a href="Service.htm">Service</a>
+            </li>
+            <li class="hover:bg-gray-700 p-3 rounded cursor-pointer transition">
+              <a href="#"> Users</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- OVERLAY -->
+        <div
+          id="overlay"
+          onclick="toggleSidebar()"
+          class="fixed inset-0 bg-black/40 hidden z-40 backdrop-blur-sm"
+        ></div>
+
+        <!-- RIGHT SIDE (icons) -->
+        <div class="flex items-center gap-2">
+          <!-- SEARCH ICON (mobile) -->
+          <button
+            onclick="toggleSearch()"
+            class="sm:hidden text-white text-lg p-2 rounded-md hover:bg-gray-600 active:scale-95 transition"
+          >
+            <i class="fa-brands fa-sistrix"></i>
+          </button>
+
+          <!-- PROFILE (only desktop) -->
+          <div class="hidden md:flex items-center gap-3 text-white">
+            <img
+              class="w-10 h-10 rounded-full object-cover border-2 border-white"
+              src="../img/spiderman.jpg"
+              alt="user"
+            />
+            <div class="leading-tight">
+              <h4 class="text-sm font-medium">Asildar Haciyev</h4>
+              <p class="text-xs text-gray-300">PRODUCT ADMIN</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESKTOP SEARCH -->
+        <div
+          class="hidden sm:flex absolute left-1/2 -translate-x-1/2 items-center bg-white rounded-full px-4 py-2 w-full max-w-lg transition-all duration-300 focus-within:ring-2 focus-within:ring-blue-400 focus-within:shadow-lg"
+        >
+          <i class="fa-brands fa-sistrix text-gray-400"></i>
+          <input
+            class="w-full outline-none border-none ml-3 text-sm"
+            type="search"
+            placeholder="Search..."
+          />
+        </div>
+
+        <!-- MOBILE SEARCH (hidden by default) -->
+        <div
+          id="mobileSearch"
+          class="absolute left-0 top-full w-full px-3 mt-2 hidden"
+        >
+          <div
+            class="flex items-center bg-white rounded-full px-4 py-2 focus-within:ring-2 focus-within:ring-blue-400 shadow-md"
+          >
+            <i class="fa-brands fa-sistrix text-gray-400"></i>
+            <input
+              class="w-full outline-none border-none ml-3 text-sm"
+              type="search"
+              placeholder="Search..."
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+   <main>
+
+  <!-- HEADER -->
+  <section>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 sm:p-6">
+      
+      <div>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold">
+          Layihələrimiz
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">
+          Görülən işlər və portfolionun idarə edilməsi.
+        </p>
+      </div>
+
+      <button
+        onclick="modalProject()"
+        class="w-full sm:w-auto flex items-center justify-center gap-2 border rounded-md py-2 px-4 text-white bg-gray-800 hover:shadow-xl cursor-pointer"
+      >
+        <i class="fa-solid fa-plus"></i>
+        Yeni Layihə
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ! MODAL -->
+  <section  id="modalContent" style="display: none;">
+    <div class="fixed inset-0 bg-black/50 flex items-center justify-center p-4">
+      
+      <div class="w-full max-w-lg sm:max-w-2xl lg:max-w-3xl bg-white rounded-xl shadow-lg p-4 sm:p-6">
+        
+        <h2 class="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
+          Yeni Layihə
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+        <div>
+          <input type="hidden" id="productID">
+          <label class="text-sm">Layihənin Adı</label>
+          <input id="serviceName" type="text"
+            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+        </div>
+
+        <div>
+          <label class="text-sm">Kateqoriya</label>
+          <input id="serviceCategory" type="text"
+            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="text-sm">Məzmun</label>
+          <textarea id="serviceDesc" rows="4"
+            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="text-sm">Şəkil</label>
+          <input id="imageService" type="text"
+            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+        </div>
+
+        <div>
+          <label class="text-sm">Status</label>
+          <select id="serviceStatus"
+            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="1">1 - Active</option>
+            <option value="0">0 - Deactive</option>
+          </select>
+        </div>
+
+      </div>
+
+        <div class="flex flex-col sm:flex-row justify-end gap-2 mt-6">
+          <button onclick="closeModal()" class="w-full sm:w-auto px-5 py-2 bg-gray-200 rounded-lg cursor-pointer">
+            Ləğv et
+          </button>
+          <button onclick="saveData()" class="w-full sm:w-auto px-5 py-2 bg-black text-white rounded-lg cursor-pointer">
+            Yadda saxla
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="w-full mt-6">
+    <div class="w-full sm:w-[90%] lg:w-[80%] mx-auto border rounded-lg overflow-hidden">
+      
+      <!-- scroll fix -->
+      <div class="overflow-x-auto">
+        
+        <table class="w-full text-left min-w-[500px]">
+          
+          <thead class="bg-gray-200 text-gray-500 text-xs sm:text-sm">
+            <tr>
+              <th class="px-4 py-3">Id</th>
+              <th class="px-4 py-3">Layihə</th>
+              <th class="px-4 py-3">Sekil</th>
+              <th class="px-4 py-3">Kateqoriya</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3 w-[100px]">Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="cartList" class="divide-y text-sm sm:text-base">
+           
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+    <script src="../js/App.js"></script>
+    <script src="../js/serviceController.js"></script>
+  </body>
+</html>
